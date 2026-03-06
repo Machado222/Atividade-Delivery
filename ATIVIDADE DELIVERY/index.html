@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finalizar Pedido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<h1>Finalizar Pedido</h1>
+
+<div class="container">
+  <div class="left">
+
+    <div class="card">
+      <div class="section-label">Entrega</div>
+      <div class="address-row">
+        <div class="address-info">
+          <div class="pin">📍</div>
+          <div>
+            <strong>Rua das Flores, 123</strong>
+            <span>Apto 45 • Centro</span>
+            <div class="tempo">⏱ 30-45 min</div>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="payment-header">
+        <div class="section-label" style="margin-bottom:0">Pagamento</div>
+        <button class="cupom-btn" onclick="toggleCupom()">Adicionar cupom</button>
+      </div>
+
+      <div class="cupom-area" id="cupomArea">
+        <input type="text" id="cupomInput" placeholder="Digite o cupom" />
+        <button onclick="aplicarCupom()">OK</button>
+      </div>
+      <div class="cupom-msg" id="cupomMsg"></div>
+
+      <div class="payment-option active" onclick="selectPayment(this)">
+        <div class="name">PIX</div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="payment-option" onclick="selectPayment(this)">
+        <div class="name">Cartão de Crédito</div>
+        <div class="detail">**** 4321</div>
+        <div class="dot hidden"></div>
+      </div>
+
+      <div class="payment-option" onclick="selectPayment(this)">
+        <div class="name">Dinheiro na entrega</div>
+        <div class="dot hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="resumo-title">Resumo do Pedido</div>
+      <div class="item-row">
+        <div class="item-info">
+          <div class="item-name">Hambúrguer Artesanal Duplo</div>
+          <div class="item-price" id="price1">R$ 34,90</div>
+        </div>
+        <div class="qty-control">
+          <button onclick="changeQty('qty1', -1, 34.90)">−</button>
+          <span id="qty1">1</span>
+          <button onclick="changeQty('qty1', 1, 34.90)">+</button>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <div class="item-name">Batata Frita com Cheddar</div>
+          <div class="item-price" id="price2">R$ 18,50</div>
+        </div>
+        <div class="qty-control">
+          <button onclick="changeQty('qty2', -1, 18.50)">−</button>
+          <span id="qty2">1</span>
+          <button onclick="changeQty('qty2', 1, 18.50)">+</button>
+        </div>
+      </div>
+
+      <hr/>
+
+      <div class="totals">
+        <div class="row">
+          <span>Subtotal</span>
+          <span id="subtotal">R$ 53,40</span>
+        </div>
+        <div class="row">
+          <span>Taxa de entrega</span>
+          <span>R$ 5,99</span>
+        </div>
+        <div class="row total">
+          <span>Total</span>
+          <span id="total">R$ 59,39</span>
+        </div>
+      </div>
+      <button class="btn-finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
